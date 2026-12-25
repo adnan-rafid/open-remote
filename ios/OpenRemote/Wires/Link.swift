@@ -3,6 +3,9 @@ import Foundation
 import Network
 import Security
 
+/// Time limits run apart from the connections, so that a connection that is stuck cannot hold up its own limit.
+private let timer = DispatchQueue(label: "timer")
+
 /// One result, delivered once, from whichever callback comes first.
 final class Once<T>: @unchecked Sendable {
     private let lock = NSLock()
@@ -57,10 +60,16 @@ final class CertCheck: @unchecked Sendable {
             sec_protocol_options_set_local_identity(s, id)
             sec_protocol_options_set_challenge_block(s, { _, done in done(id) }, queue)
         }
-        sec_protocol_options_set_verify_block(s, { [self] _, trust, done in
-            let t = sec_trust_copy_ref(trust).takeRetainedValue()
-            guard let c = (SecTrustCopyCertificateChain(t) as? [SecCertificate])?.first else { done(false); return }
-            done(accept(c))
+        sec_protocol_options_set_verify_block(s, { [self] meta, trust, done in
+            // The certificate as it came. Asking the trust object for it makes iOS judge it first, which can take long.
+            var first: SecCertificate?
+            sec_protocol_metadata_access_peer_certificate_chain(meta) { c in
+                if first == nil { first = sec_certificate_copy_ref(c).takeRetainedValue() }
+            }
+            if first == nil {
+                first = (SecTrustCopyCertificateChain(sec_trust_copy_ref(trust).takeRetainedValue()) as? [SecCertificate])?.first
+            }
+            done(first.map(accept) ?? false)
         }, queue)
         return o
     }
@@ -105,7 +114,7 @@ final class Link: @unchecked Sendable {
             }
         }
         c.start(queue: q)
-        q.asyncAfter(deadline: .now() + timeout) { once.finish(.failure(WireError.timedOut)) }
+        timer.asyncAfter(deadline: .now() + timeout) { once.finish(.failure(WireError.timedOut)) }
         do { try await once.value() } catch { c.cancel(); throw error }
     }
 
@@ -126,7 +135,7 @@ final class Link: @unchecked Sendable {
         c.receive(minimumIncompleteLength: n, maximumLength: n) { d, _, _, e in
             if let d, d.count == n { once.finish(.success(d)) } else { once.finish(.failure(e ?? Self.closed)) }
         }
-        if let t = timeout { q.asyncAfter(deadline: .now() + t) { once.finish(.failure(WireError.timedOut)) } }
+        if let t = timeout { timer.asyncAfter(deadline: .now() + t) { once.finish(.failure(WireError.timedOut)) } }
         do { return try await once.value() } catch { close(); throw error }
     }
 }
@@ -228,7 +237,7 @@ final class Ws: @unchecked Sendable {
     func receive(until end: Date) async throws -> String {
         let once = Once<String>()
         if let s = try next(or: once) { return s }
-        q.asyncAfter(deadline: .now() + max(0, end.timeIntervalSinceNow)) { [weak self] in
+        timer.asyncAfter(deadline: .now() + max(0, end.timeIntervalSinceNow)) { [weak self] in
             guard let self else { return }
             self.lock.lock()
             if self.waiting === once { self.waiting = nil }
