@@ -6,8 +6,12 @@ struct AddTVScreen: View {
     @EnvironmentObject private var remote: Remote
     @Environment(\.dismiss) private var dismiss
     @State private var found: [Finder.Found] = []
-    @State private var scanning = false, note = ""
-    @State private var draft: Draft?, pairing: TV?, opening = false, problem: String?
+    @State private var scanning = false
+    @State private var note = ""
+    @State private var draft: Draft?
+    @State private var pairing: TV?
+    @State private var opening = false
+    @State private var problem: String?
 
     struct Draft: Identifiable { let id = UUID(); var name: String, host: String, driver: String, file: TV? }
 
@@ -125,7 +129,10 @@ struct DraftScreen: View {
 struct PairScreen: View {
     let tv: TV
     let done: (Bool) -> Void
-    @State private var question: String?, answer = "", problem: String?, attempt = 0
+    @State private var question: String?
+    @State private var answer = ""
+    @State private var problem: String?
+    @State private var attempt = 0
     @State private var reply: CheckedContinuation<String?, Never>?
     @FocusState private var focus: Bool
 
@@ -240,7 +247,8 @@ private struct Changes: View {
 struct AppsScreen: View {
     @EnvironmentObject private var remote: Remote
     @Environment(\.dismiss) private var dismiss
-    @State private var apps: [TVApp] = [], note = "Asking the TV\u{2026}"
+    @State private var apps: [TVApp] = []
+    @State private var note = "Asking the TV\u{2026}"
 
     var body: some View {
         NavigationStack {

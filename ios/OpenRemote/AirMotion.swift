@@ -27,7 +27,7 @@ struct AirMotion {
         up = u
     }
 
-    mutating func up(_ x: Double, _ y: Double, _ z: Double) {
+    mutating func setUp(_ x: Double, _ y: Double, _ z: Double) {
         let n = (x * x + y * y + z * z).squareRoot()
         if n > 0.1 { up = (x / n, y / n, z / n) }
     }

@@ -43,10 +43,12 @@ struct TouchPad: UIViewRepresentable {
             inStrip = start.x > bounds.width - Self.strip
             if !inStrip, !two {
                 long = Timer.scheduledTimer(withTimeInterval: 0.55, repeats: false) { [weak self] _ in
-                    guard let self, !self.far, !self.two else { return }
-                    self.dragging = true
-                    Buzz.firm()
-                    self.mouse(0, 0, 0, .down)
+                    MainActor.assumeIsolated {   // a timer started here also fires here
+                        guard let self, !self.far, !self.two else { return }
+                        self.dragging = true
+                        Buzz.firm()
+                        self.mouse(0, 0, 0, .down)
+                    }
                 }
             }
         }
@@ -132,7 +134,8 @@ struct AirPad: View {
         let now = Date()
         since = now
         // Movement starts a moment after the thumb lands, so a tap never shakes the pointer.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.14) {
+        Task { @MainActor in
+            await pause(ms: 140)
             guard since == now else { return }
             moving = true
             Buzz.tap()
@@ -140,7 +143,7 @@ struct AirPad: View {
             Self.motion.deviceMotionUpdateInterval = 0.01
             Self.motion.startDeviceMotionUpdates(to: .main) { s, _ in
                 guard let s, moving else { return }
-                m.up(-s.gravity.x, -s.gravity.y, -s.gravity.z)   // iOS gives the way down
+                m.setUp(-s.gravity.x, -s.gravity.y, -s.gravity.z)   // iOS gives the way down
                 let dt = last == 0 ? 0 : min(s.timestamp - last, 0.05)
                 last = s.timestamp
                 if dt <= 0 { return }

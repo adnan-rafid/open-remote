@@ -20,6 +20,7 @@ enum Look {
     static let key = Color(hex: 0x262A33)
 }
 
+@MainActor
 enum Buzz {
     static func tap() { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
     static func firm() { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }

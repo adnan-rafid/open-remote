@@ -2,7 +2,12 @@ import SwiftUI
 
 struct RemoteScreen: View {
     @EnvironmentObject private var remote: Remote
-    @State private var adding = false, typing = false, showApps = false, more = false, removing = false, pairing: TV?
+    @State private var adding = false
+    @State private var typing = false
+    @State private var showApps = false
+    @State private var more = false
+    @State private var removing = false
+    @State private var pairing: TV?
     @State private var pulse = false
 
     var body: some View {
@@ -29,7 +34,10 @@ struct RemoteScreen: View {
         } message: { Text("Its pairing is forgotten too. You can add it again later.") }
         .onChange(of: remote.sent) { _ in
             pulse = true
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.18) { pulse = false }
+            Task { @MainActor in
+                await pause(ms: 180)
+                pulse = false
+            }
         }
         .onChange(of: remote.tv) { _ in more = false }
     }
