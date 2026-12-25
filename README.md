@@ -7,6 +7,12 @@ and builds the app for your phone. No account, no ads, nothing leaves your home 
 |---|---|---|---|
 | ![Touchpad with media and volume keys](docs/img/touchpad.png) | ![Air mouse: hold and tilt the phone](docs/img/air-mouse.png) | ![Arrows and OK over infrared](docs/img/arrows.png) | ![Number, channel and colour keys](docs/img/numbers.png) |
 
+*Android above, iPhone below.*
+
+| Start | Touchpad | Air mouse | Arrows |
+|---|---|---|---|
+| ![iPhone: Add your TV](docs/img/iphone-welcome.png) | ![iPhone touchpad](docs/img/iphone-touchpad.png) | ![iPhone air mouse](docs/img/iphone-air-mouse.png) | ![iPhone arrows and OK](docs/img/iphone-arrows.png) |
+
 **New here? Read the [step-by-step guide](docs/guide.md).**
 
 ## What it does
@@ -61,7 +67,7 @@ Something does not work? See [Problems](docs/guide.md#problems).
 
 ## iPhone, honestly
 
-The iPhone app is new and has not been used on a real iPhone yet. Please report what you find.
+The iPhone app is new. It passes its tests in the iPhone simulator, but has not been used on a real iPhone or TV yet. Please report what you find.
 
 Apps from outside the App Store must be signed with your own Apple ID. With a free one the app stops after 7 days
 until you sign it again; a paid developer account lasts a year. You do not need a Mac: GitHub can build the app for you.

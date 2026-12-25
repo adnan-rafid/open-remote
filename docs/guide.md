@@ -46,8 +46,9 @@ Back up both and never share them: without them you cannot update the app later.
 
 **iPhone with a Mac.** You need Xcode 16. `bash ios/build.sh` makes `ios/OpenRemote.ipa`.
 
-**iPhone without a Mac.** Copy this repository to your own GitHub account (Fork). Open **Actions**, choose
-**iphone**, **Run workflow**. When it is done, open the run and download `OpenRemote.ipa`.
+**iPhone without a Mac.** Copy this repository to your own GitHub account (Fork). Open **Actions** in your copy, allow
+workflows if it asks, choose **iphone**, then **Run workflow**. When it is done, open the run and download
+`OpenRemote.ipa.zip`. Unzip it: inside is `OpenRemote.ipa`.
 
 ## Install it
 
@@ -106,6 +107,8 @@ which Bluetooth device is the TV. For infrared, point the top edge of the phone 
 |---|---|---|
 | ![Touchpad](img/touchpad.png) | ![Air mouse](img/air-mouse.png) | ![Arrows](img/arrows.png) |
 | Drag to move the pointer. Tap to click. Two-finger tap: right click. Hold, then move: drag. The strip at the side scrolls. | Hold your thumb on the area and tilt the phone. Lift to stop. Quick tap: click. **Flick** mode moves the selection one step for each flick; stay tilted to keep going. | Tap to move. Hold an arrow to repeat. Hold OK for a long press. |
+
+The pictures are from Android. The iPhone app looks almost the same; its **Flick** setting is in the speed menu.
 
 Too fast or too slow? Tap the speed (**1.0x**). Pad and pointer only appear on TVs that accept a pointer.
 
