@@ -3,11 +3,21 @@
 Make your own TV remote app, for Android or iPhone. Your AI coding tool finds your TV, tests the keys with you,
 and builds the app for your phone. No account, no ads, nothing leaves your home network.
 
-![The Android app on three TVs: touchpad, number keys, arrows](docs/android.png)
+| Touchpad | Air mouse | Arrows | Numbers |
+|---|---|---|---|
+| ![Touchpad with media and volume keys](docs/img/touchpad.png) | ![Air mouse: hold and tilt the phone](docs/img/air-mouse.png) | ![Arrows and OK over infrared](docs/img/arrows.png) | ![Number, channel and colour keys](docs/img/numbers.png) |
 
-- Touchpad, air mouse (tilt the phone), arrows, numbers, media keys, typing, app shortcuts
-- Uses Wi-Fi first, then Bluetooth, then infrared, and always shows which one is working
-- Only shows the keys your TV has
+**New here? Read the [step-by-step guide](docs/guide.md).**
+
+## What it does
+
+- **Touchpad:** drag to move the TV's pointer, tap to click, drag the strip at the side to scroll.
+- **Air mouse:** hold your thumb down and tilt the phone. On a TV without a pointer, flick the phone to move one step.
+- **Arrows, numbers, media, volume and colour keys.** Only the keys your TV has are shown.
+- **Typing:** type on the phone, or speak on Android, and it appears on the TV.
+- **Apps:** open an app on the TV from the phone.
+- **Three connections:** Wi-Fi first, then Bluetooth, then infrared. A dot shows which one is working and pulses at each press.
+- **Several TVs** in one app. On Android also a floating remote on top of other apps.
 
 ## Make yours
 
@@ -18,7 +28,7 @@ You need a computer on the same Wi-Fi as the TV, and an AI coding tool that read
 2. Say: **"Make a remote for my TV."**
 3. Answer its questions. It ends with an app on your phone.
 
-To do it by hand, follow the same steps in [the skill](.claude/skills/open-remote/SKILL.md).
+What each step looks like, and how to do it without AI: [the guide](docs/guide.md).
 
 ## What works with what
 
@@ -46,6 +56,8 @@ control cannot be controlled from an iPhone.
 
 **Not supported:** Roku over Wi-Fi, because Roku's rules do not allow it from other apps. A Roku with an infrared
 receiver works from an Android phone that has a sender.
+
+Something does not work? See [Problems](docs/guide.md#problems).
 
 ## iPhone, honestly
 
