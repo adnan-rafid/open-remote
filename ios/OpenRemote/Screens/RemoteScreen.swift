@@ -237,6 +237,7 @@ struct PadCard: View {
                     .accessibilityLabel("Pointer speed")
                 }
             }
+            .frame(height: 44)
             switch now {
             case "Pad": pad
             case "Air": AirPad(flick: flickOn || !points, gain: speed, mouse: { remote.mouse($0, $1, click: $2) }, key: { remote.press($0) })

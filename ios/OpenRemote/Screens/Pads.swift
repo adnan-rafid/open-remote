@@ -185,7 +185,7 @@ struct Arrows: View {
                 arrow("down", "chevron.down", d).offset(y: r)
                 arrow("left", "chevron.left", d).offset(x: -r)
                 arrow("right", "chevron.right", d).offset(x: r)
-                KeyButton(label: "OK", name: "OK", bg: .clear, fg: .white, hold: .long { press("ok", 900, false) }) { _ in press("ok", 0, false) }
+                KeyButton(label: "OK", name: "OK", bg: .clear, fg: .white, hold: .long { press("ok", 900, false) }, size: 24) { _ in press("ok", 0, false) }
                     .frame(width: d * 0.4, height: d * 0.4)
                     .background(Look.accent, in: Circle())
                     .clipShape(Circle())

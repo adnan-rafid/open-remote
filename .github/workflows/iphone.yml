@@ -27,17 +27,40 @@ jobs:
           UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(d['udid'] for l in json.load(sys.stdin)['devices'].values() for d in l if d['name'].startswith('iPhone 16')))")
           xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install booted ios/build/Build/Products/Debug-iphonesimulator/OpenRemote.app
-          cd tools && python3 -W ignore -m unittest -v tests.test_ios
+          cd tools && python3 -W ignore -m unittest -v -f tests.test_ios.Ios.test_samsung_other_certificate tests.test_ios
+      - name: Crash reports
+        if: failure()
+        run: |
+          sleep 20
+          for f in ~/Library/Logs/DiagnosticReports/OpenRemote*.ips; do
+            python3 - "$f" <<'PY'
+          import json, sys
+          d = json.loads(open(sys.argv[1]).read().split("\n", 1)[1])
+          print(sys.argv[1], d.get("exception"), d.get("termination"), d.get("asi"))
+          t = next(t for t in d["threads"] if t.get("triggered"))
+          for f in t["frames"][:30]:
+              print("  ", d["usedImages"][f["imageIndex"]].get("name"), f.get("symbol"), f.get("sourceFile"), f.get("sourceLine"))
+          PY
+          done
       - name: Pictures of the screens
         if: github.event_name == 'push' && !cancelled()
         run: |
           mkdir -p shots
-          for t in none android-tv samsung-tizen sony-bravia-wifi; do
-            xcrun simctl terminate booted app.openremote || true
-            xcrun simctl launch booted app.openremote -device "$t"
-            sleep 6
-            xcrun simctl io booted screenshot "shots/$t.png"
-          done
+          APP=ios/build/Build/Products/Debug-iphonesimulator/OpenRemote.app
+          xcrun simctl status_bar booted override --time 9:41 --batteryState charged --batteryLevel 100
+          xcrun simctl uninstall booted app.openremote
+          xcrun simctl install booted "$APP"
+          shot() {
+            n=$1; shift
+            xcrun simctl launch --terminate-running-process booted app.openremote "$@"
+            sleep 7
+            xcrun simctl io booted screenshot "shots/$n.png"
+          }
+          shot welcome -seeded YES
+          shot arrows -device android-tv
+          shot touchpad -device samsung-tizen
+          shot air-mouse -device samsung-tizen -pad_samsung-tizen Air
+          shot sony -device sony-bravia-wifi
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push' && !cancelled()
         with: {name: shots, path: shots}

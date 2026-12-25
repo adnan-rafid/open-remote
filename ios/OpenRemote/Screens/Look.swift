@@ -35,6 +35,7 @@ struct KeyButton: View {
     let name: String
     var bg = Look.key, fg = Look.text
     var hold = Hold.none
+    var size: CGFloat = 15
     let tap: (_ repeating: Bool) -> Void
 
     @State private var down = false
@@ -44,7 +45,7 @@ struct KeyButton: View {
     var body: some View {
         HStack(spacing: 8) {
             if let icon { Image(systemName: icon).font(.system(size: 20, weight: .medium)) }
-            if let label { Text(label).font(.system(size: 15, weight: .medium)).lineLimit(1).minimumScaleFactor(0.7) }
+            if let label { Text(label).font(.system(size: size, weight: .medium)).lineLimit(1).minimumScaleFactor(0.7) }
         }
         .foregroundStyle(fg)
         .frame(maxWidth: .infinity, maxHeight: .infinity)

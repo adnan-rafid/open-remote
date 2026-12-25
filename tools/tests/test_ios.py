@@ -49,7 +49,11 @@ class Ios(unittest.TestCase):
     def do(self, line):
         self.f.write(line + "\n")
         self.f.flush()
-        return self.f.readline().strip()
+        try:
+            return self.f.readline().strip()
+        except TimeoutError:
+            r = subprocess.run(["sample", "OpenRemote", "2", "-mayDie"], capture_output=True, text=True, timeout=60)
+            self.fail(f"no answer to '{line}'. What the app is doing:\n{r.stdout[:12000]}{r.stderr[-500:]}")
 
     def ok(self, *lines):
         for l in lines:
