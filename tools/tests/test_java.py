@@ -67,6 +67,7 @@ class Java(unittest.TestCase):
         self.ok("pair", "open", "key ok 0", "key volume_up 30", "mouse 3 -4 0", "mouse 0 0 1", "type ab", "delete")
         self.assertIn("token=12345678", tv.path)
         self.assertEqual(self.do("apps"), "ok 1=One;")
+        fakes.wait(lambda: len(tv.got) >= 7)
         self.assertEqual([g.get("Cmd") for g in tv.got[:5]], ["Click", "Press", "Release", "Move", "LeftClick"])
         self.assertEqual([base64.b64decode(g["Cmd"]) for g in tv.got[5:7]], [b"ab", b"a"])
 
@@ -125,6 +126,7 @@ class Java(unittest.TestCase):
         self.ok("pair", "open", "key home 0", "mouse 5 6 1", "type hi", "key power 0")
         self.assertEqual(self.do("apps"), "ok one=One;")
         self.assertEqual(tv.known, "abc")
+        fakes.wait(lambda: len(tv.buttons) >= 3 and any(g[0].endswith("turnOff") for g in tv.got))
         self.assertEqual(tv.buttons, ["type:button\nname:HOME\n\n", "type:move\ndx:5\ndy:6\ndown:0\n\n", "type:click\n\n"])
         self.assertIn(("ssap://system/turnOff", {}), tv.got)
 
@@ -157,6 +159,7 @@ class Java(unittest.TestCase):
         self.ok("open", "key home 0", "key ok 30", "type a", "type b", "launch https://example.com")
         self.assertEqual(self.do("muted"), "ok true")
         self.assertEqual(tv.pongs, 1)
+        fakes.wait(lambda: len(tv.got) >= 6)
         keys = [androidtv.parse(m[10][0]) for m in tv.got[:3]]
         self.assertEqual(keys, [{1: [3], 2: [3]}, {1: [23], 2: [1]}, {1: [23], 2: [2]}])
         self.assertIn(b"ab", androidtv.parse(tv.got[4][21][0])[3][0])

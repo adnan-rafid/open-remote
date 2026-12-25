@@ -7,9 +7,17 @@ import socket
 import ssl
 import struct
 import threading
+import time
 
 from tvlib.androidtv import Link, msg, parse, secret, varint
 from tvlib.ws import GUID
+
+
+def wait(ready):
+    """The apps say "ok" once a message is sent; the fake TV may read it a moment later."""
+    end = time.time() + 15
+    while not ready() and time.time() < end:
+        time.sleep(0.02)
 
 
 def serve(handler, wrap=None):

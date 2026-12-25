@@ -27,11 +27,12 @@ jobs:
           UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(d['udid'] for l in json.load(sys.stdin)['devices'].values() for d in l if d['name'].startswith('iPhone 16')))")
           xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install booted ios/build/Build/Products/Debug-iphonesimulator/OpenRemote.app
-          cd tools && python3 -W ignore -m unittest -v -f tests.test_ios.Ios.test_samsung_other_certificate tests.test_ios
+          cd tools && python3 -W ignore -m unittest -v tests.test_ios
       - name: Crash reports
         if: failure()
         run: |
           sleep 20
+          shopt -s nullglob
           for f in ~/Library/Logs/DiagnosticReports/OpenRemote*.ips; do
             python3 - "$f" <<'PY'
           import json, sys
