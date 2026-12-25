@@ -1,5 +1,6 @@
 # Builds the iPhone app for people without a Mac: open the Actions tab, choose "iphone", Run workflow,
-# then download OpenRemote.ipa from the finished run. Your TV files must be in my-tvs in YOUR PRIVATE copy.
+# then download OpenRemote.ipa from the finished run. TV files in my-tvs are built in; only add them to a PRIVATE copy.
+# Changes to the app are also tested against fake TVs in the simulator.
 name: iphone
 on:
   workflow_dispatch:
@@ -8,37 +9,35 @@ on:
 permissions:
   contents: read
 jobs:
-  build:
-    runs-on: macos-15
-    timeout-minutes: 30
+  iphone:
+    runs-on: macos-15-intel   # the Apple-chip machines often have long queues
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - run: bash ios/build.sh
+      - name: Build the app
+        run: bash ios/build.sh
       - uses: actions/upload-artifact@v4
         with: {name: OpenRemote.ipa, path: ios/OpenRemote.ipa}
-  test:
-    runs-on: macos-15
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
       - name: Build for the simulator with the example TV files
+        if: github.event_name == 'push'
         run: mkdir -p my-tvs && cp tvs/*.json my-tvs/ && bash ios/build.sh simulator
-      - name: Drivers against the fake TVs
+      - name: Test the drivers against the fake TVs
+        if: github.event_name == 'push'
         run: |
           UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(d['udid'] for l in json.load(sys.stdin)['devices'].values() for d in l if d['name'].startswith('iPhone 16')))")
           xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install booted ios/build/Build/Products/Debug-iphonesimulator/OpenRemote.app
           cd tools && python3 -W ignore -m unittest -v tests.test_ios
-      - name: Pictures of each screen
-        if: always()
+      - name: Pictures of the screens
+        if: github.event_name == 'push' && !cancelled()
         run: |
           mkdir -p shots
-          for t in none android-tv samsung-tizen sony-bravia-wifi walton-tv8; do
+          for t in none android-tv samsung-tizen sony-bravia-wifi; do
             xcrun simctl terminate booted app.openremote || true
             xcrun simctl launch booted app.openremote -device "$t"
-            sleep 5
+            sleep 6
             xcrun simctl io booted screenshot "shots/$t.png"
           done
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: github.event_name == 'push' && !cancelled()
         with: {name: shots, path: shots}

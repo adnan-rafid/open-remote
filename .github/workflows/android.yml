@@ -18,7 +18,7 @@ jobs:
       - run: python3 tools/tv.py check tvs/*.json
       - name: Tests
         run: |
-          curl -fsSL -o /tmp/json.jar https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar
+          curl -fsSL --retry 6 --retry-all-errors -o /tmp/json.jar https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar
           cd tools && ORG_JSON_JAR=/tmp/json.jar python3 -W ignore -m unittest discover -s tests -t . -v
       - name: Build
         run: |
