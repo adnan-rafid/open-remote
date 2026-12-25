@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Sony TVs only speak plain HTTP on the home network -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Open Remote finds and controls the TV on your Wi-Fi.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>The air mouse follows the way you tilt the phone.</string>
+	<key>UILaunchScreen</key>
+	<dict/>
+</dict>
+</plist>

@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "id": "android-tv",
+  "name": "Android TV",
+  "wifi": {
+    "driver": "androidtv",
+    "host": "192.0.2.20"
+  },
+  "tested": {
+    "wifi": null
+  }
+}

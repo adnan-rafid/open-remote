@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "h96-max-x2",
+  "name": "H96 box",
+  "wifi": {
+    "driver": "adb",
+    "host": "192.0.2.11",
+    "key_input": "/dev/input/event0",
+    "pointer_input": "aml_keypad",
+    "scancodes": {
+      "power": 116,
+      "home": 102,
+      "mute": 113,
+      "ok": 28,
+      "left": 105,
+      "right": 106,
+      "up": 103,
+      "down": 108,
+      "menu": 139,
+      "volume_up": 115,
+      "volume_down": 114,
+      "back": 158,
+      "0": 11,
+      "1": 2,
+      "2": 3,
+      "3": 4,
+      "4": 5,
+      "5": 6,
+      "6": 7,
+      "7": 8,
+      "8": 9,
+      "9": 10
+    }
+  },
+  "bluetooth": {},
+  "ir": {
+    "protocol": "nec",
+    "address": "0xFE01",
+    "keys": {
+      "power": "0x40",
+      "home": "0x11",
+      "menu": "0x4C",
+      "back": "0x19",
+      "up": "0x16",
+      "down": "0x1A",
+      "left": "0x51",
+      "right": "0x50",
+      "ok": "0x13",
+      "volume_up": "0x18",
+      "volume_down": "0x10",
+      "mute": "0x41",
+      "0": "0x01",
+      "2": "0x0D",
+      "3": "0x0C",
+      "5": "0x09",
+      "6": "0x08",
+      "8": "0x05",
+      "9": "0x04"
+    }
+  },
+  "power": "menu",
+  "tested": {
+    "wifi": "2026-11-25",
+    "bluetooth": "2026-11-25",
+    "ir": "2026-11-22"
+  }
+}

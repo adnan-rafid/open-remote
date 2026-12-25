@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "id": "samsung-tizen",
+  "name": "Samsung TV",
+  "wifi": {
+    "driver": "samsung",
+    "host": "192.0.2.20"
+  },
+  "tested": {
+    "wifi": null
+  }
+}

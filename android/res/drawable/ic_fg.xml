@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Remote body with a red power dot, centred in the 66dp adaptive-icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#2B2F38"
+        android:pathData="M44,30 h20 a6,6 0 0 1 6,6 v36 a6,6 0 0 1 -6,6 h-20 a6,6 0 0 1 -6,-6 v-36 a6,6 0 0 1 6,-6 z" />
+    <path android:fillColor="#E5484D"
+        android:pathData="M54,36 m-4,0 a4,4 0 1 0 8,0 a4,4 0 1 0 -8,0" />
+    <path android:fillColor="#C9CDD6"
+        android:pathData="M54,52 m-7,0 a7,7 0 1 0 14,0 a7,7 0 1 0 -14,0" />
+    <path android:fillColor="#2B2F38"
+        android:pathData="M54,52 m-3,0 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0" />
+    <path android:fillColor="#C9CDD6"
+        android:pathData="M45,64 h5 v4 h-5 z M51.5,64 h5 v4 h-5 z M58,64 h5 v4 h-5 z" />
+</vector>

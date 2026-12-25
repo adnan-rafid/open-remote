@@ -1,0 +1,12 @@
+build/
+*.apk
+*.idsig
+release.keystore
+keystore.password
+/my-tvs/
+__pycache__/
+.DS_Store
+/ios/OpenRemote/tvs/*.json
+/ios/build/
+*.ipa
+xcuserdata/

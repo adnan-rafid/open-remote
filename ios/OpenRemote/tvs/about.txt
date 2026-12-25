@@ -1,0 +1,1 @@
+build.sh copies the TV files of ../../../my-tvs here. They are not kept in git.

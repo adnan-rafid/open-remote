@@ -1,0 +1,26 @@
+# Tests the tools and the Android drivers against fake TVs, and checks that the Android app builds.
+# The APK it makes is signed with a throw-away key, so it is not offered for download.
+name: android
+on:
+  push:
+    paths-ignore: ["ios/**", "**.md"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - run: python3 tools/tv.py check tvs/*.json
+      - name: Tests
+        run: |
+          curl -fsSL -o /tmp/json.jar https://repo1.maven.org/maven2/org/json/json/20240303/json-20240303.jar
+          cd tools && ORG_JSON_JAR=/tmp/json.jar python3 -W ignore -m unittest discover -s tests -t . -v
+      - name: Build
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0" "platforms;android-35" > /dev/null
+          bash android/build.sh
