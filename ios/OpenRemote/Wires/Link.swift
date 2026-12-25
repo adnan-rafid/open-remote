@@ -215,13 +215,19 @@ final class Ws: @unchecked Sendable {
         }
     }
 
-    func receive(until end: Date) async throws -> String {
+    /// The oldest message, or nil: then the next one goes to `once`.
+    private func next(or once: Once<String>) throws -> String? {
         lock.lock()
-        if !inbox.isEmpty { let s = inbox.removeFirst(); lock.unlock(); return s }
-        if !up { lock.unlock(); throw Link.closed }
-        let once = Once<String>()
+        defer { lock.unlock() }
+        if !inbox.isEmpty { return inbox.removeFirst() }
+        if !up { throw Link.closed }
         waiting = once
-        lock.unlock()
+        return nil
+    }
+
+    func receive(until end: Date) async throws -> String {
+        let once = Once<String>()
+        if let s = try next(or: once) { return s }
         q.asyncAfter(deadline: .now() + max(0, end.timeIntervalSinceNow)) { [weak self] in
             guard let self else { return }
             self.lock.lock()

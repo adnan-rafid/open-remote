@@ -48,7 +48,7 @@ struct KeyButton: View {
         }
         .foregroundStyle(fg)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(bg.brightness(down ? 0.12 : 0), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(bg).brightness(down ? 0.12 : 0))
         .scaleEffect(down ? 0.97 : 1)
         .animation(.easeOut(duration: 0.12), value: down)
         .contentShape(Rectangle())

@@ -32,13 +32,22 @@ final class AdbWire: Wire {
     private func write(_ cmd: UInt32, _ a0: UInt32, _ a1: UInt32, _ d: Data = Data()) async throws {
         guard let l = link else { throw Link.closed }
         let sum = d.reduce(UInt32(0)) { $0 &+ UInt32($1) }
-        try await l.send([cmd, a0, a1, UInt32(d.count), sum, ~cmd].map(Self.le).reduce(Data(), +) + d)
+        let head: [UInt32] = [cmd, a0, a1, UInt32(d.count), sum, ~cmd]
+        var out = Data()
+        for v in head { out.append(Self.le(v)) }
+        out.append(d)
+        try await l.send(out)
     }
 
     private func read(timeout: Double) async throws -> Message {
         guard let l = link else { throw Link.closed }
         let h = [UInt8](try await l.read(24, timeout: timeout))
-        let w = (0..<4).map { i in (0..<4).reduce(UInt32(0)) { $0 | UInt32(h[i * 4 + $1]) << UInt32($1 * 8) } }
+        var w: [UInt32] = []
+        for i in stride(from: 0, to: 16, by: 4) {
+            let low = UInt32(h[i]) | UInt32(h[i + 1]) << 8
+            let high = UInt32(h[i + 2]) | UInt32(h[i + 3]) << 8
+            w.append(low | high << 16)
+        }
         guard w[3] <= 1 << 20 else { throw WireError.failed("Unexpected data from the TV") }
         return Message(cmd: w[0], arg0: w[1], arg1: w[2], data: try await l.read(Int(w[3]), timeout: timeout))
     }
